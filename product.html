@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toote Info - Aarde Pitsa Cove</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏴‍☠️ Aarde Pitsa Cove 🏴‍☠️</h1>
+            <p class="tagline">Mere parimad pitsad ja aardekirstud!</p>
+            <p class="tagline">Aaarrrrggg! Matey!</p>
+        </header>
+
+        <nav>
+            <ul>
+                <li><a href="index.html">Pitsamenüü</a></li>
+                <li><a href="drinks.html">Joogid</a></li>
+            </ul>
+        </nav>
+
+        <main>
+            <div id="product-info" class="product-detail">
+                <img id="product-img" src="" alt="Toode">
+                <h2 id="product-name"></h2>
+                <p id="product-desc"></p>
+                <p id="product-price"></p>
+                <a href="javascript:history.back()" class="back-link">⬅️ Tagasi menüüsse</a>
+            </div>
+        </main>
+
+        <footer>
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Kontakt</h3>
+                    <p>Tel: +372 123 4567</p>
+                    <p>Email: info@pizzeriamarco.ee</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Aavalolekuajad</h3>
+                    <p>Esmaspäev - Pühapäev</p>
+                    <p>11:00 - 23:00</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Aadress</h3>
+                    <p>Peetri tn 5</p>
+                    <p>10001 Tallinn</p>
+                </div>
+            </div>
+            <p class="copyright">&copy; 2026 Aarde Pitsa Cove. Kõik aardekirstud reserveeritud.</p>
+        </footer>
+    </div>
+
+    <script>
+        const products = {
+            // Pitsad
+            'treasure-margarita': {
+                name: '💰 Treasure Margarita',
+                desc: 'Klassikaline pitsa tomatipasta, mozzarella ja basiilikuga. Lihtne ja maitsev aardekirst!',
+                img: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?w=400',
+                price: '€8.50'
+            },
+            'pirates-pepperoni': {
+                name: '🏴‍☠️ Pirate\'s Pepperoni',
+                desc: 'Tomatipasta, mozzarella ja pepperoni. Mereröövlite lemmik!',
+                img: 'https://images.unsplash.com/photo-1628840042765-356cda07504e?w=400',
+                price: '€9.50'
+            },
+            'four-cheeses-treasure': {
+                name: '🧀 Four Cheeses Treasure',
+                desc: 'Mozzarella, parmesaan, blue cheese ja ricotta. Juustude aardekirst!',
+                img: 'https://images.unsplash.com/photo-1458642849426-cfb724f15ef7?w=400',
+                price: '€10.00'
+            },
+            'carnivore-cove': {
+                name: '🦁 Carnivore Cove',
+                desc: 'Pepperoni, sink, spek ja mozzarella. Lihaarmastajate paradiis!',
+                img: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?w=400',
+                price: '€11.00'
+            },
+            'caprese-island': {
+                name: '🌿 Caprese Island',
+                desc: 'Tomatipasta, mozzarella, cherry tomatid ja basiilik. Värskendav saarepits!',
+                img: 'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=400',
+                price: '€9.00'
+            },
+            'prosciutto-rocket': {
+                name: '🥓 Prosciutto & Rocket',
+                desc: 'Tomatipasta, mozzarella, prosciutto ja rucola. Itaalia stiilis!',
+                img: 'https://images.unsplash.com/photo-1621996346565-e3dbc353d2e5?w=400',
+                price: '€10.50'
+            },
+            'grilled-sea-vegetables': {
+                name: '🔥 Grilled Sea Vegetables',
+                desc: 'Mozzarella, grillitud köögiviljad ja olivid. Mere köögiviljad!',
+                img: 'https://images.unsplash.com/photo-1565299507177-b0ac66763828?w=400',
+                price: '€9.00'
+            },
+            'spinach-feta-cove': {
+                name: '🥬 Spinach & Feta Cove',
+                desc: 'Tomatipasta, mozzarella, spinat ja feta. Tervislik valik!',
+                img: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?w=400',
+                price: '€9.50'
+            },
+            'mushroom-treasure': {
+                name: '🍄 Mushroom Treasure',
+                desc: 'Tomatipasta, mozzarella, seened ja kreem. Seeneparadiis!',
+                img: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?w=400',
+                price: '€9.75'
+            },
+            'mediterranean-island': {
+                name: '🏝️ Mediterranean Island',
+                desc: 'Mozzarella, olivid, tomaat, sibul ja basiilik. Vahemereline maitse!',
+                img: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?w=400',
+                price: '€8.75'
+            },
+            'truffle-treasure': {
+                name: '🍄 Truffle Treasure',
+                desc: 'Kreem, mozzarella, must trühvel ja parmesaan. Luksuslik!',
+                img: 'https://images.unsplash.com/photo-1621996346565-e3dbc353d2e5?w=400',
+                price: '€14.00'
+            },
+            'bbq-chicken-cove': {
+                name: '🍗 BBQ Chicken Cove',
+                desc: 'BBQ kaste, mozzarella, kana ja punane sibul. Ameerika stiilis!',
+                img: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?w=400',
+                price: '€11.50'
+            },
+            'lobster-dreams': {
+                name: '🦞 Lobster Dreams',
+                desc: 'Mozzarella, kalmar, krevetid ja valge vein kaste. Mereandide unistus!',
+                img: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?w=400',
+                price: '€16.00'
+            },
+            'gold-standard': {
+                name: '🥂 Gold Standard',
+                desc: 'Mozzarella, õstirigud, prosciutto ja must kala. Kuldne standard!',
+                img: 'https://images.unsplash.com/photo-1621996346565-e3dbc353d2e5?w=400',
+                price: '€15.50'
+            },
+            'spicy-pirate-inferno': {
+                name: '🌶️ Spicy Pirate Inferno',
+                desc: 'Tomatipasta, mozzarella, pepperoni, tšillid ja jalapeno. Tuline!',
+                img: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?w=400',
+                price: '€10.00'
+            },
+            // Nädalamenüü
+            'pasta-carbonara-cove': {
+                name: '📅 Esmaspäev - Pasta Carbonara Cove',
+                desc: 'Pasta, pancetta, munad, parmesaan ja must pipar. Itaalia klassika!',
+                img: 'https://images.unsplash.com/photo-1551892376-c73ba8b6d25e?w=400',
+                price: '€7.50'
+            },
+            'risotto-treasure': {
+                name: '📅 Teisipäev - Risotto Treasure',
+                desc: 'Risotto, safran, parmesaan ja valge vein. Kreemjas aardekirst!',
+                img: 'https://images.unsplash.com/photo-1476124369491-e7addf5db371?w=400',
+                price: '€8.00'
+            },
+            'lasagne-island': {
+                name: '📅 Kolmapäev - Lasagne Island',
+                desc: 'Lasagneplaadid, hakkliha, ricotta, mozzarella ja tomatikaste. Kihtide saar!',
+                img: 'https://images.unsplash.com/photo-1574894709920-11b28e7367e3?w=400',
+                price: '€9.00'
+            },
+            'osso-buco-bay': {
+                name: '📅 Neljapäev - Osso Buco Bay',
+                desc: 'Vasikajalg, köögiviljad, valge vein ja gremolata. Itaalia traditsioon!',
+                img: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=400',
+                price: '€12.00'
+            },
+            'spaghetti-pirate': {
+                name: '📅 Reede - Spaghetti Pirate',
+                desc: 'Spaghetti, hakkliha, tomatikaste ja parmesaan. Mereröövlite lemmik!',
+                img: 'https://images.unsplash.com/photo-1551892376-c73ba8b6d25e?w=400',
+                price: '€7.00'
+            },
+            'tiramisu-treasure': {
+                name: '📅 Laupäev - Tiramisu Treasure',
+                desc: 'Mascarpone, kohv, savoiardi küpsised ja kakao. Magus aardekirst!',
+                img: 'https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=400',
+                price: '€5.00'
+            },
+            'antipasto-platter': {
+                name: '📅 Pühapäev - Antipasto Platter',
+                desc: 'Prosciutto, salami, juustud, olivid ja artišokid. Itaalia eelroog!',
+                img: 'https://images.unsplash.com/photo-1551782450-17144efb5723?w=400',
+                price: '€10.00'
+            },
+            // Joogid
+            'pirates-lager': {
+                name: '🏴‍☠️ Pirate\'s Lager',
+                desc: 'Kerge õlu mere hõnguga. Mereröövlite jook!',
+                img: 'https://images.unsplash.com/photo-1608270586620-248524c67de9?w=400',
+                price: '€3.50'
+            },
+            'treasure-ale': {
+                name: '💰 Treasure Ale',
+                desc: 'Tume õlu aardekirstu maitsega. Rikas ja täidlane!',
+                img: 'https://images.unsplash.com/photo-1584225064536-d0fbc041853d?w=400',
+                price: '€4.00'
+            },
+            'sea-breeze-stout': {
+                name: '🌊 Sea Breeze Stout',
+                desc: 'Tugev õlu mere tuulega. Värskendav ja tugev!',
+                img: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=400',
+                price: '€4.50'
+            },
+            'parrots-pilsner': {
+                name: '🦜 Parrot\'s Pilsner',
+                desc: 'Kerge pilsner papagoi maitsega. Troopiline õlu!',
+                img: 'https://images.unsplash.com/photo-1608270586620-248524c67de9?w=400',
+                price: '€3.80'
+            },
+            'island-white-wine': {
+                name: '🏝️ Island White Wine',
+                desc: 'Valge vein troopiliste puuviljadega. Värskendav saarejook!',
+                img: 'https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=400',
+                price: '€5.00'
+            },
+            'cove-red-wine': {
+                name: '🗿 Cove Red Wine',
+                desc: 'Punane vein merepõhjast. Täis ja vürtsikas!',
+                img: 'https://images.unsplash.com/photo-1586375300773-8384e3e4916f?w=400',
+                price: '€5.50'
+            },
+            'sparkling-treasure': {
+                name: '💎 Sparkling Treasure',
+                desc: 'Mulliv vein aardekirstust. Pidulik ja kihisev!',
+                img: 'https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=400',
+                price: '€6.00'
+            },
+            'sunset-rose': {
+                name: '🌅 Sunset Rosé',
+                desc: 'Roosa vein päikeseloojanguga. Kerge ja elegantne!',
+                img: 'https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=400',
+                price: '€5.20'
+            },
+            'pirates-punch': {
+                name: '🏴‍☠️ Pirate\'s Punch',
+                desc: 'Rum, ananass, lubi ja grenadiin. Troopiline kokteil!',
+                img: 'https://images.unsplash.com/photo-1551538827-9c037cb4f32a?w=400',
+                price: '€7.00'
+            },
+            'treasure-mojito': {
+                name: '💰 Treasure Mojito',
+                desc: 'Rumm, lubi, piparmünt ja suhkur. Värskendav klassika!',
+                img: 'https://images.unsplash.com/photo-1551538827-9c037cb4f32a?w=400',
+                price: '€6.50'
+            },
+            'blue-lagoon': {
+                name: '🌊 Blue Lagoon',
+                desc: 'Vodka, sinine curacao, lubi ja sprite. Sinine unistus!',
+                img: 'https://images.unsplash.com/photo-1551538827-9c037cb4f32a?w=400',
+                price: '€7.50'
+            },
+            'lobster-claw': {
+                name: '🦞 Lobster Claw',
+                desc: 'Gin, tomatimahl, vürtsid ja seller. Vürtsikas Bloody Mary stiilis!',
+                img: 'https://images.unsplash.com/photo-1551538827-9c037cb4f32a?w=400',
+                price: '€6.80'
+            },
+            'key-lime-pie': {
+                name: '🗝️ Key Lime Pie',
+                desc: 'Vodka, lubi, kreem ja kookos. Magus ja kreemjas!',
+                img: 'https://images.unsplash.com/photo-1551538827-9c037cb4f32a?w=400',
+                price: '€7.20'
+            },
+            'tropical-breeze': {
+                name: '🏝️ Tropical Breeze',
+                desc: 'Ananass, mango ja lubi. Troopiline limonaad!',
+                img: 'https://images.unsplash.com/photo-1621263764928-df1444c5e859?w=400',
+                price: '€3.00'
+            },
+            'minty-cove': {
+                name: '🌿 Minty Cove',
+                desc: 'Piparmünt, lubi ja ingver. Värskendav ja rahustav!',
+                img: 'https://images.unsplash.com/photo-1621263764928-df1444c5e859?w=400',
+                price: '€3.20'
+            },
+            'berry-treasure': {
+                name: '🍓 Berry Treasure',
+                desc: 'Maasikas, vaarikas ja sidrun. Marjade aardekirst!',
+                img: 'https://images.unsplash.com/photo-1621263764928-df1444c5e859?w=400',
+                price: '€3.50'
+            },
+            'lemon-lagoon': {
+                name: '🍋 Lemon Lagoon',
+                desc: 'Sidrun, mesi ja ingver. Kerge ja tervislik!',
+                img: 'https://images.unsplash.com/photo-1621263764928-df1444c5e859?w=400',
+                price: '€3.00'
+            }
+        };
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const id = urlParams.get('id');
+
+        if (products[id]) {
+            document.getElementById('product-name').textContent = products[id].name;
+            document.getElementById('product-desc').textContent = products[id].desc;
+            document.getElementById('product-price').textContent = products[id].price;
+            document.getElementById('product-img').src = products[id].img;
+        } else {
+            document.getElementById('product-name').textContent = 'Toode ei leitud';
+            document.getElementById('product-desc').textContent = 'See toode pole saadaval.';
+        }
+    </script>
+</body>
+</html>
